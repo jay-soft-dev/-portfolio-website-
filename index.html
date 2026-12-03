@@ -1,655 +1,288 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jay Pawar | Software Engineer</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay Pawar — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            mono: ['"JetBrains Mono"', "monospace"]
+          }
         }
-        .animate-float {
-            animation: float 4s ease-in-out infinite;
-        }
-    </style>
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-[#0a0a0c] text-slate-100 font-sans selection:bg-emerald-500 selection:text-black min-h-screen overflow-x-hidden">
+<body class="text-slate-100 font-sans selection:bg-sky-400 selection:text-slate-950 min-h-screen overflow-x-hidden">
+  <!-- Ambient Glows -->
+  <div class="fixed top-[-120px] left-[10%] w-[460px] h-[460px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="fixed bottom-[-120px] right-[8%] w-[440px] h-[440px] bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-    <!-- Background Orbs -->
-    <div class="fixed top-[-10%] left-[15%] w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="fixed bottom-[-10%] right-[15%] w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <!-- Floating Glass Navbar -->
+  <header class="sticky top-4 z-50 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto rounded-2xl glass-card px-5 py-3.5 flex items-center justify-between shadow-2xl">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-slate-950 flex items-center justify-center font-mono text-sm font-bold">
+          JP
+        </span>
+        <span>Jay Pawar<span class="text-sky-400">.</span></span>
+      </a>
 
-    <!-- Navigation Bar -->
-    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#0a0a0c]/80 border-b border-slate-800/60 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#about" class="text-2xl font-black tracking-tight group">
-                JAY PAWAR<span class="text-emerald-400 group-hover:text-blue-400 transition-colors duration-300">.</span>
-            </a>
+      <div class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <a href="#bento" class="hover:text-sky-400 transition-colors">Overview</a>
+        <a href="#projects" class="hover:text-sky-400 transition-colors">Projects</a>
+        <a href="#stack" class="hover:text-sky-400 transition-colors">Stack</a>
+        <a href="#certifications" class="hover:text-sky-400 transition-colors">Credentials</a>
+        <a href="#connect" class="hover:text-sky-400 transition-colors">Connect</a>
+      </div>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
-                <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
-                <a href="#certificates" class="hover:text-emerald-400 transition-colors">Certifications</a>
-                <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
-            </div>
-
-            <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold text-black bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-emerald-500/20">
-                Let's Talk
-            </a>
-        </div>
+      <a
+        href="#connect"
+        class="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold tracking-wide transition-all transform hover:-translate-y-0.5 shadow-lg shadow-sky-500/20"
+      >
+        Get In Touch
+      </a>
     </nav>
+  </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-12 space-y-28 relative z-10">
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-24 relative z-10">
+    <!-- Bento Hero Grid -->
+    <section id="bento" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 glass-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between space-y-8">
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-[11px]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            OPEN TO SOFTWARE ENGINEERING &amp; FULL-STACK ROLES
+          </div>
 
-        <!-- Hero Section -->
-        <section id="about" class="flex flex-col-reverse md:flex-row items-center justify-between gap-12 pt-6">
-            <div class="flex-1 space-y-6 text-center md:text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    OPEN TO INTERNSHIPS &amp; SOFTWARE ROLES
-                </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
+            Engineering clean, <br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+              high-utility software
+            </span>
+            for real workflows.
+          </h1>
 
-                <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight">
-                    I'm Jay Pawar. <br />
-                    <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-500 bg-clip-text text-transparent">
-                        Software Engineer.
-                    </span>
-                </h1>
-
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
-                    Building practical full-stack web applications, industrial workflow tools, and core systems with React.js, Node.js, JavaScript, and C/C++.
-                </p>
-
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
-                    <a href="#projects" class="px-6 py-3 rounded-xl bg-emerald-400 text-black font-bold hover:bg-emerald-300 transition-all duration-300 shadow-xl shadow-emerald-500/15 transform hover:-translate-y-0.5">
-                        View Projects 🚀
-                    </a>
-                    <a href="#contact" class="px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-semibold hover:border-slate-700 hover:bg-slate-800/80 transition-all duration-300">
-                        Hire Me
-                    </a>
-                </div>
-            </div>
-
-            <!-- Profile Photo Container -->
-            <div class="relative group">
-                <div class="absolute -inset-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 rounded-3xl blur-xl opacity-30 group-hover:opacity-75 transition duration-700"></div>
-
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border-2 border-slate-700/80 bg-slate-900 shadow-2xl transition-all duration-500 group-hover:scale-105 group-hover:-rotate-1 group-hover:border-emerald-400/60 flex items-center justify-center">
-                    <img src="pic.png.jpeg"
-                         alt="Jay Pawar"
-                         class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                         onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('profileFallback').classList.remove('hidden');">
-
-                    <div id="profileFallback" class="hidden w-full h-full bg-gradient-to-br from-slate-800 to-slate-950 flex flex-col items-center justify-center text-slate-400 space-y-2">
-                        <div class="w-24 h-24 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-4xl font-black">
-                            J
-                        </div>
-                        <span class="text-xs font-mono text-slate-500">pic.png.jpeg missing</span>
-                    </div>
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/60 via-transparent to-transparent opacity-80 group-hover:opacity-30 transition duration-500 pointer-events-none"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Expertise Section -->
-        <section id="skills" class="space-y-8">
-            <div class="space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-100">Technical Expertise</h2>
-                <p class="text-slate-400 text-sm">Technologies and tools I use to build software solutions.</p>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Frontend</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">React.js</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Backend</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">Node.js / Express</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Languages</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">JavaScript / HTML5</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Database &amp; Auth</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">Firebase / SQL</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Core &amp; DSA</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">C / C++ (STL)</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">UI &amp; Styling</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">CSS3 / Tailwind CSS</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Cloud &amp; Deploy</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">AWS / Vercel</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900/80 transition-all duration-300 transform hover:-translate-y-1 group">
-                    <div class="text-[11px] text-slate-500 font-mono uppercase tracking-wider mb-1">Version Control</div>
-                    <div class="font-bold text-slate-200 group-hover:text-emerald-400 transition-colors">Git &amp; GitHub</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="space-y-8">
-            <div class="space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-100">Featured Projects</h2>
-                <p class="text-slate-400 text-sm">Live web deployments, workflow tools, and GitHub repositories.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- New Project 1: Mould PM Plan — ToolSync PM -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                Industrial Ops / Web App
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">ExcelJS • Tesseract.js</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            MOULD PM PLAN — TOOLSYNC PM
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Preventive maintenance planning and tracking platform across 70+ injection moulding tools with <code class="text-slate-300">[P]</code>, <code class="text-slate-300">[A]</code>, and <code class="text-slate-300">[PIC]</code> sub-grids, bulk text &amp; OCR schedule import, JSON backup/restore, and Excel export with embedded photos.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
-                        <a href="https://mould-main89.vercel.app/frontpage.html" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            Live Demo ↗
-                        </a>
-                        <a href="https://github.com/jay-soft-dev" target="_blank" rel="noreferrer" class="text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors">
-                            GitHub ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- New Project 2: News Editorial & Punya Nagari CMS -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                                CMS / Newsroom Platform
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">HTML • CSS • JS</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            NEWS EDITORIAL &amp; PUNYA NAGARI CMS
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Editorial content management workspace and newsroom layout platform supporting story workflow states, content organization, and structured print-fit layout planning.
-                        </p>
-                    </div>
-                    <div class="flex items-center flex-wrap gap-5 pt-4 border-t border-slate-800/80">
-                        <a href="https://news-editorial-content-management-s.vercel.app/index.html" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            Editorial CMS ↗
-                        </a>
-                        <a href="https://punya-nagari-news-pepar-website.vercel.app/" target="_blank" rel="noreferrer" class="text-sm font-bold text-blue-400 hover:text-blue-300 inline-flex items-center gap-1.5 transition-colors">
-                            Newsroom Live ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Project 3: Resume Editor & ATS Builder -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                Web App / Career Tool
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">HTML • CSS • JS</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            RESUME EDITOR &amp; ATS BUILDER
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Interactive web application designed to format, build, and optimize ATS-friendly resumes dynamically with clean typography and instant customization.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
-                        <a href="https://resume-editor-weld-three.vercel.app/" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            Live Demo ↗
-                        </a>
-                        <a href="https://github.com/jay-soft-dev/resume-editor-" target="_blank" rel="noreferrer" class="text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors">
-                            Source Code ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Project 4: Notes Savior -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-teal-500/10 text-teal-400 border border-teal-500/20">
-                                Cloud / Web Utility
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">Firebase • JS</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            NOTES SAVIOR
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Student notes web application featuring authentication, clean navigation, and organized cloud storage for study materials.
-                        </p>
-                    </div>
-                    <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
-                        <a href="https://student-notes-save-web.vercel.app/" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            Live Demo ↗
-                        </a>
-                        <a href="https://github.com/jay-soft-dev/STUDENT-NOTES-SAVE-WEB-" target="_blank" rel="noreferrer" class="text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors">
-                            Source Code ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Project 5: Smart Challan Engine -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                                System / Automation
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">Core Logic</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            SMART CHALLAN ENGINE
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Automated traffic rules and penalty challan management system built for structured record processing and tracking.
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-4 pt-4 border-t border-slate-800/80">
-                        <a href="https://github.com/jay-soft-dev/SMART-CHALLAN-ENGINE-" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            View Source Code ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Project 6: Metro Route Checker -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-6 group hover:shadow-2xl hover:shadow-emerald-500/5">
-                    <div class="space-y-4">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="text-xs font-mono px-3 py-1 rounded-md bg-teal-500/10 text-teal-400 border border-teal-500/20">
-                                Navigation Tool
-                            </span>
-                            <span class="text-xs font-mono text-slate-500">Transit Utility</span>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            METRO ROUTE CHECKER
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">
-                            Transit utility helping commuters check metro station connectivity and find efficient route paths.
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-4 pt-4 border-t border-slate-800/80">
-                        <a href="https://github.com/jay-soft-dev/METRO-ROUTE-CHECKER" target="_blank" rel="noreferrer" class="text-sm font-bold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 transition-colors">
-                            View Source Code ↗
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Certifications & Credentials Section -->
-        <section id="certificates" class="space-y-8">
-            <div class="space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-100">Certifications &amp; Credentials</h2>
-                <p class="text-slate-400 text-sm">Cloud, AI, analytics, management, and virtual job simulation credentials.</p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- 1. AWS Cloud Foundations -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                AWS Academy
-                            </span>
-                            <span class="text-xs text-slate-500">20 Hours</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Cloud Foundations
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Core cloud computing concepts, global infrastructure, architecture, and security fundamentals.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amazon Web Services</span>
-                        <a href="https://www.credly.com/go/4hpiCFuu" target="_blank" rel="noreferrer" class="text-xs font-bold text-emerald-400 hover:underline">
-                            Verify Credly ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. AWS Generative AI -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                AWS Academy
-                            </span>
-                            <span class="text-xs text-slate-500">12 Hours</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Generative AI Foundations
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Foundational models, prompt workflows, and generative AI concepts on AWS.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amazon Web Services</span>
-                        <a href="https://www.credly.com/badges/ea24ae41-c66f-4397-b088-dcf92f20c378" target="_blank" rel="noreferrer" class="text-xs font-bold text-emerald-400 hover:underline">
-                            Verify Credly ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. AWS Machine Learning Foundations -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                AWS Academy
-                            </span>
-                            <span class="text-xs text-slate-500">ML Track</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Machine Learning Foundations
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Machine learning workflow, data preparation, model evaluation, and practical ML concepts.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amazon Web Services</span>
-                        <button onclick="openModal('AWS Machine Learning Foundations', 'AWS Academy ML Foundations')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 4. Deloitte Data Analytics -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                                Deloitte / Forage
-                            </span>
-                            <span class="text-xs text-slate-500">Simulation</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Data Analytics Simulation
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Exploratory data analysis, risk profiling, data-driven strategy, and reporting.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Deloitte</span>
-                        <button onclick="openModal('Deloitte Data Analytics', 'DATA ANALYSIS CERTIFICATE (DELOITTE)')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 5. Mastercard Cybersecurity -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-red-500/10 text-red-400 border border-red-500/20">
-                                Mastercard / Forage
-                            </span>
-                            <span class="text-xs text-slate-500">Simulation</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Cybersecurity Simulation
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Security awareness simulation design, response analysis, and risk mitigation workflows.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Mastercard</span>
-                        <button onclick="openModal('Mastercard Cybersecurity Simulation', 'Cybersecurity Job Simulation certificate')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 6. Commonwealth Bank GenAI -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                CommBank / Forage
-                            </span>
-                            <span class="text-xs text-slate-500">Simulation</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            GenAI Job Simulation
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Data extraction, analysis workflows, and building generative AI solutions.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Commonwealth Bank</span>
-                        <button onclick="openModal('Commonwealth Bank GenAI Simulation', 'Gen AI certificate')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 7. Basics of AI — Amity University -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                                Amity University
-                            </span>
-                            <span class="text-xs text-slate-500">AI Track</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Certificate in Basics of AI
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Core artificial intelligence foundations, problem-solving concepts, and applied AI overview.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amity University Online</span>
-                        <button onclick="openModal('Certificate in Basics of AI', 'Basics of AI Certificate')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 8. Advanced Excel — Amity University -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                                Amity University
-                            </span>
-                            <span class="text-xs text-slate-500">Analytics</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Certificate in Advanced Excel
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Structured data handling, formulas, reporting sheets, and spreadsheet analysis.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amity University Online</span>
-                        <button onclick="openModal('Certificate in Advanced Excel', 'Advanced Excel Certificate')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 9. Strategic HRM & Organizational Leadership -->
-                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between space-y-4 group">
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                                Amity University
-                            </span>
-                            <span class="text-xs text-slate-500">2 Certificates</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">
-                            Strategic HRM &amp; Leadership
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Strategic Human Resource Management and Leadership &amp; Motivation in Organization.
-                        </p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between">
-                        <span class="text-[11px] font-mono text-slate-500">Amity University Online</span>
-                        <button onclick="openModal('Strategic HRM & Organizational Leadership', 'Strategic HRM and Leadership')" class="text-xs font-bold text-slate-300 hover:text-emerald-400 transition-colors">
-                            View Certificate 🔍
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Profiles & Contact Section -->
-        <section id="contact" class="space-y-10">
-            <div class="space-y-2 text-center md:text-left">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-100">Profiles &amp; Connect</h2>
-                <p class="text-slate-400 text-sm">Explore my open-source work, professional networks, and freelance accounts.</p>
-            </div>
-
-            <div class="grid sm:grid-cols-3 gap-6">
-
-                <!-- Card 1: GitHub -->
-                <a href="https://github.com/jay-soft-dev" target="_blank" rel="noreferrer" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-900/90 transition-all duration-300 flex flex-col justify-between space-y-4 group transform hover:-translate-y-1 shadow-lg">
-                    <div class="space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-200 group-hover:bg-emerald-500 group-hover:text-black transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">GitHub</span>
-                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-emerald-400 transition-colors">jay-soft-dev</h3>
-                        </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">View source code, open-source repositories, and contributions.</p>
-                    </div>
-                    <span class="text-xs font-bold text-emerald-400 group-hover:underline inline-flex items-center gap-1">Visit Profile ↗</span>
-                </a>
-
-                <!-- Card 2: LinkedIn -->
-                <a href="https://www.linkedin.com/in/jay-pawar99" target="_blank" rel="noreferrer" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-900/90 transition-all duration-300 flex flex-col justify-between space-y-4 group transform hover:-translate-y-1 shadow-lg">
-                    <div class="space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-200 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-mono text-blue-400 uppercase tracking-wider">LinkedIn</span>
-                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-blue-400 transition-colors">jay-pawar99</h3>
-                        </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">Connect professionally and check career updates.</p>
-                    </div>
-                    <span class="text-xs font-bold text-blue-400 group-hover:underline inline-flex items-center gap-1">Connect Here ↗</span>
-                </a>
-
-                <!-- Card 3: Freelancer Profile -->
-                <a href="https://www.freelancer.com/u/JAYP8317" target="_blank" rel="noreferrer" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-900/90 transition-all duration-300 flex flex-col justify-between space-y-4 group transform hover:-translate-y-1 shadow-lg">
-                    <div class="space-y-3">
-                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-200 group-hover:bg-cyan-500 group-hover:text-black transition-colors">
-                            <span class="font-black text-sm">FL</span>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider">Freelancer</span>
-                            <h3 class="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">@JAYP8317</h3>
-                        </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">Freelance portal for software, web &amp; design projects.</p>
-                    </div>
-                    <span class="text-xs font-bold text-cyan-400 group-hover:underline inline-flex items-center gap-1">Hire Me ↗</span>
-                </a>
-
-            </div>
-
-            <!-- Direct Contact Box -->
-            <div class="p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 to-[#0a0a0c] border border-slate-800 text-center space-y-6">
-                <div class="space-y-2">
-                    <h3 class="text-2xl font-bold text-slate-100">Get In Touch</h3>
-                    <p class="text-slate-400 text-xs">Open to internships and software engineering opportunities. Reach out directly via email or phone.</p>
-                </div>
-
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <a href="mailto:jaypawar8399@gmail.com" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-400 text-black font-bold hover:bg-emerald-300 transition-all duration-300 shadow-lg shadow-emerald-500/20">
-                        📧 jaypawar8399@gmail.com
-                    </a>
-                    <a href="tel:8317289128" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800 transition-all duration-300">
-                        📞 +91 8317289128
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Certificate Preview Modal -->
-    <div id="certModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full p-6 relative space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 id="modalTitle" class="text-lg font-bold text-slate-100">Certificate Preview</h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-white font-bold text-xl px-2">✕</button>
-            </div>
-            <div id="modalBody" class="w-full h-[70vh] bg-slate-950 rounded-xl flex items-center justify-center overflow-hidden border border-slate-800 p-2">
-                <!-- Injected Preview Image/PDF -->
-            </div>
-            <div class="text-right">
-                <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Close</button>
-            </div>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Hi, I'm <strong class="text-slate-200 font-semibold">Jay Pawar</strong> — a Software Engineer building
+            full-stack web applications, industrial preventive maintenance systems, editorial CMS platforms, and C/C++ core utilities.
+          </p>
         </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#projects"
+            class="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition-all transform hover:-translate-y-0.5 shadow-lg shadow-sky-500/20"
+          >
+            Explore Projects &rarr;
+          </a>
+          <a
+            href="https://github.com/jay-soft-dev"
+            target="_blank"
+            rel="noreferrer"
+            class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-sm transition-all"
+          >
+            GitHub (@jay-soft-dev)
+          </a>
+          <a
+            href="https://www.linkedin.com/in/jay-pawar99"
+            target="_blank"
+            rel="noreferrer"
+            class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-sm transition-all"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+        <div class="glass-card rounded-3xl p-4 flex flex-col justify-between group overflow-hidden">
+          <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+            <img
+              src="pic.png.jpeg"
+              alt="Jay Pawar"
+              class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('avatarFallback').classList.remove('hidden');"
+            />
+            <div id="avatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950">
+              <span class="w-20 h-20 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-3xl font-extrabold text-sky-400">
+                JP
+              </span>
+              <span class="mt-2 font-mono text-[11px] text-slate-500">Jay Pawar</span>
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+              <div class="text-sm font-bold text-white">Jay Pawar</div>
+              <div class="font-mono text-[11px] text-sky-300">Pune, Maharashtra &bull; India</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+            <span class="font-mono text-[11px] text-slate-500 uppercase">Live Builds</span>
+            <div class="text-2xl font-extrabold text-sky-400 mt-1">05+</div>
+            <span class="text-[11px] text-slate-400">Deployed on Vercel</span>
+          </div>
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+            <span class="font-mono text-[11px] text-slate-500 uppercase">Credentials</span>
+            <div class="text-2xl font-extrabold text-emerald-400 mt-1">09+</div>
+            <span class="text-[11px] text-slate-400">AWS, Forage &amp; AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Populated via app.js) -->
+    <section id="projects" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">01 // Selected Work</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Featured Projects</h2>
+        </div>
+
+        <div id="projectFilters" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start">
+          <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-400 text-slate-950 transition-all">
+            All
+          </button>
+          <button data-filter="live" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+            Live Apps
+          </button>
+          <button data-filter="systems" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
+            Systems &amp; Logic
+          </button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="space-y-6">
+      <div class="space-y-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">02 // Core Stack</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Technologies &amp; Tools</h2>
+      </div>
+
+      <div id="stackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Certifications Section (Populated via app.js) -->
+    <section id="certifications" class="space-y-8">
+      <div class="space-y-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">03 // Credentials</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Certifications &amp; Simulations</h2>
+      </div>
+
+      <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Connect Section -->
+    <section id="connect" class="space-y-8">
+      <div class="space-y-1.5">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-400">04 // Reach Out</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Profiles &amp; Direct Contact</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <a
+          href="https://github.com/jay-soft-dev"
+          target="_blank"
+          rel="noreferrer"
+          class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 transition-all transform hover:-translate-y-1"
+        >
+          <div>
+            <span class="font-mono text-[11px] text-sky-400 uppercase">GitHub</span>
+            <h3 class="text-lg font-bold text-white mt-1">jay-soft-dev</h3>
+            <p class="text-xs text-slate-400 mt-1.5">Repositories, C/C++ utilities, and live web codebases.</p>
+          </div>
+          <span class="text-xs font-bold text-sky-400">Visit Profile &nearr;</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/jay-pawar99"
+          target="_blank"
+          rel="noreferrer"
+          class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 transition-all transform hover:-translate-y-1"
+        >
+          <div>
+            <span class="font-mono text-[11px] text-indigo-400 uppercase">LinkedIn</span>
+            <h3 class="text-lg font-bold text-white mt-1">jay-pawar99</h3>
+            <p class="text-xs text-slate-400 mt-1.5">Professional profile, internships, and career updates.</p>
+          </div>
+          <span class="text-xs font-bold text-indigo-400">Connect Here &nearr;</span>
+        </a>
+
+        <a
+          href="https://www.freelancer.com/u/JAYP8317"
+          target="_blank"
+          rel="noreferrer"
+          class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 transition-all transform hover:-translate-y-1"
+        >
+          <div>
+            <span class="font-mono text-[11px] text-emerald-400 uppercase">Freelancer</span>
+            <h3 class="text-lg font-bold text-white mt-1">@JAYP8317</h3>
+            <p class="text-xs text-slate-400 mt-1.5">Custom web builds, dashboards, and freelance work.</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-400">Hire Me &nearr;</span>
+        </a>
+      </div>
+
+      <div class="glass-card rounded-3xl p-7 sm:p-9 text-center space-y-5">
+        <div class="space-y-1">
+          <h3 class="text-2xl font-extrabold text-white">Let's Build Something Useful</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Direct email and phone for internships, software roles, and project inquiries.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <a
+            href="mailto:jaypawar8399@gmail.com"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-sky-500/20"
+          >
+            jaypawar8399@gmail.com
+          </a>
+          <a
+            href="tel:8317289128"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-sm transition-all"
+          >
+            +91 8317289128
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Certificate Preview Modal -->
+  <div id="certModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-3xl w-full p-6 relative space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 id="modalTitle" class="text-lg font-bold text-white">Certificate Preview</h3>
+        <button id="closeModalX" class="text-slate-400 hover:text-white font-bold text-xl px-2">&times;</button>
+      </div>
+      <div id="modalBody" class="w-full h-[68vh] bg-slate-950/90 rounded-2xl flex items-center justify-center overflow-hidden border border-white/10 p-2"></div>
+      <div class="text-right">
+        <button id="closeModalBtn" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold">
+          Close
+        </button>
+      </div>
     </div>
+  </div>
 
-    <footer class="border-t border-slate-800/60 py-8 text-center text-slate-500 text-xs">
-        <p>&copy; 2026 Jay Pawar. Built with HTML &amp; Tailwind CSS.</p>
-    </footer>
+  <footer class="border-t border-white/10 py-8 text-center text-slate-500 text-xs font-mono">
+    <p>&copy; 2026 Jay Pawar &bull; Modular HTML, CSS &amp; JavaScript</p>
+  </footer>
 
-    <!-- JS script for image/PDF popup preview -->
-    <script>
-        function openModal(title, baseFileName) {
-            document.getElementById('modalTitle').innerText = title;
-            const modalBody = document.getElementById('modalBody');
-
-            const imgPath = baseFileName + '.png';
-            const pdfPath = baseFileName + '.pdf';
-
-            modalBody.innerHTML = `
-                <img src="${imgPath}" alt="${title}" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.parentNode.innerHTML='<iframe src=\\'${pdfPath}\\' class=\\'w-full h-full border-none\\'></iframe>';">
-            `;
-
-            document.getElementById('certModal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('certModal').classList.add('hidden');
-            document.getElementById('modalBody').innerHTML = '';
-        }
-
-        document.getElementById('certModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-    </script>
-
+  <script src="app.js"></script>
 </body>
 </html>
