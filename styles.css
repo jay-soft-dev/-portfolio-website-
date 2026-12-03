@@ -1,0 +1,16 @@
+body {
+  background-color: #06070a;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(17, 20, 29, 0.88), rgba(10, 12, 18, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 20px 50px -15px rgba(14, 165, 233, 0.14);
+}
